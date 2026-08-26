@@ -28,7 +28,7 @@ namespace AdApp
         {
             this.InitializeComponent();
             Loaded += MainPage_Loaded;
-        } 
+        }
 
         private const string AppId = "69316b6861328938223cc124";
         private const string SecretKey = "MIGTAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBHkwdwIBAQQgZgULOuiIDYZyGiUyYdGr3odHVN6ebZ1uDwXx7PXiHh2gCgYIKoZIzj0DAQehRANCAASf1FWCfsSn/tXFVRt04C7JkpRG12KSC3wnaJRWb5QWin9dsBk1OR31BCsELMYtWsFhA7e6Q6Fi4Mi6+ub24O5a";
@@ -52,7 +52,7 @@ namespace AdApp
                 // true: Popup appears every time the app starts, suitable for testing environments
                 popupCmpSettingOptions.IgnoreExpiredCheck = false;
 
-                var cmpResult = await ApplicationManager.OpenCmp(AppId, SecretKey, popupCmpSettingOptions);
+                var cmpResult = await ApplicationManager.OpenCmp(AppId, SecretKey, popupCmpSettingOptions).AsTask();
                 if (cmpResult.ReturnValue)
                 {
                     // CMP popup displayed successfully
@@ -151,7 +151,7 @@ namespace AdApp
                 var result = await AdvertisingManager.ShowAd(FullScreenAdUnitId, AdType.FullScreen);
                 if (result.ReturnValue)
                 {
-                    ShowMessage($"Ad display completed, UnitId = {FullScreenAdUnitId}"); 
+                    ShowMessage($"Ad display completed, UnitId = {FullScreenAdUnitId}");
                 }
                 else
                 {
@@ -168,11 +168,13 @@ namespace AdApp
             try
             {
                 ShowMessage($"Loading ad, UnitId = {FullScreenAdUnitId}");
+                FullScreenAdSettingOptions opt = new FullScreenAdSettingOptions();
+                opt.MediaType = "image";
                 /*MediaType supported types: web, video;
                   Generally, developers do not need to set this.
                   If no value is provided, a value is selected randomly based on the MG backend configuration.
                  */
-                var result = await AdvertisingManager.ShowAd(FullScreenAdUnitId, AdType.FullScreen, new BannerAdSettingOptions { MediaType = "image" });
+                var result = await AdvertisingManager.ShowAd(FullScreenAdUnitId, AdType.FullScreen, opt);
                 if (result.ReturnValue)
                 {
                     ShowMessage($"Ad display completed, UnitId = {FullScreenAdUnitId}");
@@ -192,12 +194,13 @@ namespace AdApp
             try
             {
                 ShowMessage($"Loading ad, UnitId = {FullScreenAdUnitId}");
-
+                FullScreenAdSettingOptions opt = new FullScreenAdSettingOptions();
+                opt.MediaType = "web";
                 /*MediaType supported types: web, video;
                   Generally, developers do not need to set this.
                   If no value is provided, a value is selected randomly based on the MG backend configuration.
                  */
-                var result = await AdvertisingManager.ShowAd(FullScreenAdUnitId, AdType.FullScreen, new BannerAdSettingOptions { MediaType = "web" });
+                var result = await AdvertisingManager.ShowAd(FullScreenAdUnitId, AdType.FullScreen, opt);
                 if (result.ReturnValue)
                 {
                     ShowMessage($"Ad display completed, UnitId = {FullScreenAdUnitId}");
@@ -218,7 +221,10 @@ namespace AdApp
             try
             {
                 ShowMessage($"Loading ad, UnitId = {BannerAdUnitId}");
-                var result = await AdvertisingManager.ShowAd(BannerAdUnitId, AdType.Banner);
+                var opt = new BannerAdSettingOptions();
+                opt.VerticalAlignment = VerticalAlignment.Bottom;
+                opt.HorizontalAlignment = HorizontalAlignment.Center;
+                var result = await AdvertisingManager.ShowAd(BannerAdUnitId, AdType.Banner, opt);
                 if (result.ReturnValue)
                 {
                     ShowMessage($"Ad display completed, UnitId = {BannerAdUnitId}");
@@ -253,7 +259,9 @@ namespace AdApp
             try
             {
                 ShowMessage($"Loading ad, UnitId = {BannerAdUnitId}");
-                var result = await AdvertisingManager.ShowAd(BannerAdUnitId, AdType.Banner, new BannerAdSettingOptions { MediaType = "image" });
+                var opt = new BannerAdSettingOptions();
+                opt.MediaType = "image";
+                var result = await AdvertisingManager.ShowAd(BannerAdUnitId, AdType.Banner, opt);
                 if (result.ReturnValue)
                 {
                     ShowMessage($"Ad display completed, UnitId = {BannerAdUnitId}");
@@ -265,7 +273,7 @@ namespace AdApp
             }
             catch (Exception)
             {
-            } 
+            }
         }
 
         public async void ShowBannerAdWeb()
@@ -273,7 +281,9 @@ namespace AdApp
             try
             {
                 ShowMessage($"Loading ad, UnitId = {BannerAdUnitId}");
-                var result = await AdvertisingManager.ShowAd(BannerAdUnitId, AdType.Banner, new BannerAdSettingOptions { MediaType = "web" });
+                var opt = new BannerAdSettingOptions();
+                opt.MediaType = "web";
+                var result = await AdvertisingManager.ShowAd(BannerAdUnitId, AdType.Banner, opt);
                 if (result.ReturnValue)
                 {
                     ShowMessage($"Ad display completed, UnitId = {BannerAdUnitId}");
@@ -285,9 +295,9 @@ namespace AdApp
             }
             catch (Exception)
             {
-            } 
+            }
         }
-  
+
 
         public async void ShowInterstitialAdDefault()
         {
@@ -306,14 +316,16 @@ namespace AdApp
             }
             catch (Exception)
             {
-            } 
+            }
         }
         public async void ShowInterstitialAdImage()
         {
             try
             {
                 ShowMessage($"Loading ad, UnitId = {InterstitialAdUnitId}");
-                var result = await AdvertisingManager.ShowAd(InterstitialAdUnitId, AdType.Interstitial, new BannerAdSettingOptions { MediaType = "image" });
+                var opt = new InterstitialAdSettingOptions();
+                opt.MediaType = "image";
+                var result = await AdvertisingManager.ShowAd(InterstitialAdUnitId, AdType.Interstitial, opt);
                 if (result.ReturnValue)
                 {
                     ShowMessage($"Ad display completed, UnitId = {InterstitialAdUnitId}");
@@ -325,14 +337,16 @@ namespace AdApp
             }
             catch (Exception)
             {
-            } 
+            }
         }
         public async void ShowInterstitialAdWeb()
         {
             try
             {
                 ShowMessage($"Loading ad, UnitId = {InterstitialAdUnitId}");
-                var result = await AdvertisingManager.ShowAd(InterstitialAdUnitId, AdType.Interstitial, new BannerAdSettingOptions { MediaType = "web" });
+                var opt = new InterstitialAdSettingOptions();
+                opt.MediaType = "web";
+                var result = await AdvertisingManager.ShowAd(InterstitialAdUnitId, AdType.Interstitial, opt);
                 if (result.ReturnValue)
                 {
                     ShowMessage($"Ad display completed, UnitId = {InterstitialAdUnitId}");
@@ -346,7 +360,7 @@ namespace AdApp
             {
             }
         }
-        
+
 
         public async void ShowCoupletAdDefault()
         {
@@ -372,7 +386,9 @@ namespace AdApp
             try
             {
                 ShowMessage($"Loading ad, UnitId = {CoupletAdUnitId}");
-                var result = await AdvertisingManager.ShowAd(CoupletAdUnitId, AdType.Couplet, new BannerAdSettingOptions { MediaType = "image" });
+                var opt = new CoupletAdSettingOptions();
+                opt.MediaType = "image";
+                var result = await AdvertisingManager.ShowAd(CoupletAdUnitId, AdType.Couplet, opt);
                 if (result.ReturnValue)
                 {
                     ShowMessage($"Ad display completed, UnitId = {CoupletAdUnitId}");
@@ -384,14 +400,16 @@ namespace AdApp
             }
             catch (Exception)
             {
-            } 
+            }
         }
         public async void ShowCoupletAdWeb()
         {
             try
             {
                 ShowMessage($"Loading ad, UnitId = {CoupletAdUnitId}");
-                var result = await AdvertisingManager.ShowAd(CoupletAdUnitId, AdType.Couplet, new BannerAdSettingOptions { MediaType = "web" });
+                var opt = new CoupletAdSettingOptions();
+                opt.MediaType = "web";
+                var result = await AdvertisingManager.ShowAd(CoupletAdUnitId, AdType.Couplet, opt);
                 if (result.ReturnValue)
                 {
                     ShowMessage($"Ad display completed, UnitId = {CoupletAdUnitId}");
@@ -403,7 +421,7 @@ namespace AdApp
             }
             catch (Exception)
             {
-            } 
+            }
         }
 
 
@@ -418,8 +436,9 @@ namespace AdApp
                 var result = await AdvertisingManager.ShowAd(RewardAdUnitId, AdType.Reward,
                     new RewardAdSettingOptions
                     {
-                        //MediaType = "video",//Supported types: web, video; Generally, developers do not need to configure this.;If no value is provided, a random selection is made based on the MG backend configuration.
+                        //MediaType = "web",//Supported types: web, video; Generally, developers do not need to configure this.;If no value is provided, a random selection is made based on the MG backend configuration.
                         Comment = WebUtility.UrlEncode(json),//Developer-Defined Parameters
+                        IsFullScreen = false //Whether to display in full screen. Optional; default is false (1024×768). Set to true for full screen. |
                     });
 
                 if (result.ReturnValue && result.Tag is RewardAdCompleteState completeState)
@@ -431,7 +450,7 @@ namespace AdApp
                         // When the user watches the video in its entirety, the reward logic is triggered.
                         var comment = WebUtility.UrlDecode(completeState.Comment);
                         // Claim Incentive Ad Rewards Through MG Services
-                        AdvertisingManager.ReportAdRewardFulfillment(completeState.RewardId);
+                        AdvertisingManager.ReportAdRewardFulfillment(completeState.UnitId, completeState.ResourceId, completeState.MaterialId, completeState.RewardId);
                     }
                     else
                     {
@@ -463,7 +482,7 @@ namespace AdApp
                     });
 
                 if (result.ReturnValue && result.Tag is RewardAdCompleteState completeState)
-                { 
+                {
                     if (completeState.IsCompleted)
                     {
                         ShowMessage($"Ad display completed, UnitId = {RewardAdUnitId}，When the user watches the video in its entirety, the reward logic is triggered.");
@@ -471,11 +490,11 @@ namespace AdApp
                         // When the user watches the video in its entirety, the reward logic is triggered.
                         var comment = WebUtility.UrlDecode(completeState.Comment);
                         // Claim Incentive Ad Rewards Through MG Services
-                        AdvertisingManager.ReportAdRewardFulfillment(completeState.RewardId);
+                        AdvertisingManager.ReportAdRewardFulfillment(completeState.UnitId, completeState.ResourceId, completeState.MaterialId, completeState.RewardId);
                     }
                     else
                     {
-                        ShowMessage("If a user does not watch the entire video, no reward will be issued."); 
+                        ShowMessage("If a user does not watch the entire video, no reward will be issued.");
                     }
                 }
                 else
@@ -485,7 +504,7 @@ namespace AdApp
             }
             catch (Exception)
             {
-            } 
+            }
         }
 
         public async void ShowRewardAdVideo()
@@ -511,7 +530,7 @@ namespace AdApp
                         // When the user watches the video in its entirety, the reward logic is triggered.
                         var comment = WebUtility.UrlDecode(completeState.Comment);
                         // Claim Incentive Ad Rewards Through MG Services
-                        AdvertisingManager.ReportAdRewardFulfillment(completeState.RewardId);
+                        AdvertisingManager.ReportAdRewardFulfillment(completeState.UnitId, completeState.ResourceId, completeState.MaterialId, completeState.RewardId);
                     }
                     else
                     {
@@ -525,10 +544,10 @@ namespace AdApp
             }
             catch (Exception)
             {
-            } 
+            }
         }
 
-         
+
 
         public async void ShowFeedAdDefault()
         {
@@ -536,11 +555,11 @@ namespace AdApp
             {
                 ShowMessage($"Loading ad, UnitId = {FeedAdUnitId}");
 
-                var adSettingOptions = new CustomAdSettingOptions
+                var adSettingOptions = new FeedAdSettingOptions
                 {
                     Container = FeedContainer  // 开发者创建并维护的控件实例
                 };
-                var result = await AdvertisingManager.ShowAd(FeedAdUnitId, AdType.Custom, adSettingOptions);
+                var result = await AdvertisingManager.ShowAd(FeedAdUnitId, AdType.Feed, adSettingOptions);
 
                 if (result.ReturnValue)
                 {
@@ -549,11 +568,11 @@ namespace AdApp
                 else
                 {
                     ShowMessage("This ad is not displaying. Please check whether the settings in the MG backend are correct.");
-                } 
+                }
             }
             catch (Exception)
-            { 
-            } 
+            {
+            }
         }
 
         public async void ShowEmbedAdDefault()
@@ -562,11 +581,11 @@ namespace AdApp
             {
                 ShowMessage($"Loading ad, UnitId = {EmbeddedAdUnitId}");
 
-                var adSettingOptions = new CustomAdSettingOptions
+                var adSettingOptions = new EmbedAdSettingOptions
                 {
                     Container = EmbedContainer  // 开发者创建并维护的控件实例
                 };
-                var result = await AdvertisingManager.ShowAd(EmbeddedAdUnitId, AdType.Custom, adSettingOptions);
+                var result = await AdvertisingManager.ShowAd(EmbeddedAdUnitId, AdType.Embeded, adSettingOptions);
 
                 if (result.ReturnValue)
                 {
@@ -579,7 +598,7 @@ namespace AdApp
             }
             catch (Exception)
             {
-            } 
+            }
         }
         #endregion
 
@@ -626,7 +645,6 @@ namespace AdApp
 
                 string adUnitId = btnTag.Split('_')[1];
                 AdType adType = (AdType)Convert.ToInt32(btnTag.Split('_')[2]);
-
                 ShowMessage($"Ad unit [{adUnitId}] [{DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss")}] Start Preloading...");
 
                 var result = await AdvertisingManager.PreloadAd(adUnitId, adType);
@@ -638,11 +656,11 @@ namespace AdApp
                 else
                 {
                     ShowMessage($"Ad unit [{adUnitId}] [{DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss")}] Preload Failed");
-                } 
+                }
             }
             catch (Exception)
             {
-                 
+
             }
         }
 
@@ -654,20 +672,20 @@ namespace AdApp
                 string btnTag = btn.Tag.ToString();
                 string adUnitId = btnTag.Split('_')[1];
                 AdType adType = (AdType)Convert.ToInt32(btnTag.Split('_')[2]);
+                btn.IsEnabled = false;
 
                 var result = await AdvertisingManager.ShowPreloadAd(adUnitId, adType);
                 if (result.ReturnValue)
                 {
-                    btn.IsEnabled = false;
                     ShowMessage($"Ad unit [{adUnitId}] [{DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss")}] Already Displayed.");
                 }
                 else
                 {
-                    ShowMessage($"Ad unit [{adUnitId}] [{DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss")}] Display Failed."); 
-                } 
+                    ShowMessage($"Ad unit [{adUnitId}] [{DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss")}] Display Failed.");
+                }
             }
             catch (Exception)
-            { 
+            {
             }
         }
 
@@ -675,6 +693,9 @@ namespace AdApp
         {
             try
             {
+                Button btn = (Button)sender;
+                btn.IsEnabled = false;
+
                 var json = "{\"coin\":100}";
                 var result = await AdvertisingManager.ShowPreloadAd(RewardAdUnitId, AdType.Reward,
                     new RewardAdSettingOptions
@@ -692,20 +713,17 @@ namespace AdApp
                         // When the user watches the video in its entirety, the reward logic is triggered.
                         var comment = WebUtility.UrlDecode(completeState.Comment);
                         // Claim Incentive Ad Rewards Through MG Services
-                        AdvertisingManager.ReportAdRewardFulfillment(completeState.RewardId);
+                        AdvertisingManager.ReportAdRewardFulfillment(completeState.UnitId, completeState.ResourceId, completeState.MaterialId, completeState.RewardId);
                     }
                     else
                     {
                         ShowMessage("If a user does not watch the rewarded video, no reward will be issued.");
                     }
-
-                    Button btn = (Button)sender;
-                    btn.IsEnabled = false;
                 }
                 else
                 {
                     ShowMessage("This ad is not displaying. Please check whether the settings in the MG backend are correct.");
-                } 
+                }
             }
             catch (Exception)
             {
@@ -717,18 +735,18 @@ namespace AdApp
             try
             {
                 Button btn = (Button)sender;
+                btn.IsEnabled = false;
                 string btnTag = btn.Tag.ToString();
                 string adUnitId = btnTag.Split('_')[1];
                 AdType adType = (AdType)Convert.ToInt32(btnTag.Split('_')[2]);
 
-                var adSettingOptions = new CustomAdSettingOptions
+                var adSettingOptions = new FeedAdSettingOptions
                 {
                     Container = FeedContainer  // Control instances created and maintained by developers
                 };
-                var result = await AdvertisingManager.ShowPreloadAd(FeedAdUnitId, AdType.Custom, adSettingOptions);
+                var result = await AdvertisingManager.ShowPreloadAd(FeedAdUnitId, AdType.Feed, adSettingOptions);
                 if (result.ReturnValue)
                 {
-                    btn.IsEnabled = false;
                     ShowMessage($"Ad unit [{adUnitId}] [{DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss")}] Already Displayed.");
                 }
                 else
@@ -746,18 +764,18 @@ namespace AdApp
             try
             {
                 Button btn = (Button)sender;
+                btn.IsEnabled = false;
                 string btnTag = btn.Tag.ToString();
                 string adUnitId = btnTag.Split('_')[1];
                 AdType adType = (AdType)Convert.ToInt32(btnTag.Split('_')[2]);
 
-                var adSettingOptions = new CustomAdSettingOptions
+                var adSettingOptions = new EmbedAdSettingOptions
                 {
                     Container = EmbedContainer  // Control instances created and maintained by developers
                 };
-                var result = await AdvertisingManager.ShowPreloadAd(FeedAdUnitId, AdType.Custom, adSettingOptions);
+                var result = await AdvertisingManager.ShowPreloadAd(EmbeddedAdUnitId, AdType.Embeded, adSettingOptions);
                 if (result.ReturnValue)
                 {
-                    btn.IsEnabled = false;
                     ShowMessage($"Ad unit [{adUnitId}] [{DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss")}] Already Displayed.");
                 }
                 else
