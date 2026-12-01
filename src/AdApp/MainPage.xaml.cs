@@ -28,6 +28,9 @@ namespace AdApp
         {
             this.InitializeComponent();
             Loaded += MainPage_Loaded;
+            AdvertisingManager.ClickAdEvent += AdvertisingManager_ClickAdEvent;
+            AdvertisingManager.CloseAdEvent += AdvertisingManager_CloseAdEvent;
+            AdvertisingManager.OpenAdEvent += AdvertisingManager_OpenAdEvent;
         }
 
         private const string AppId = "69316b6861328938223cc124";
@@ -45,6 +48,7 @@ namespace AdApp
         {
             try
             {
+                ShowMessage($"MainPage loaded appId={AppId}");
                 // ========= Step 1: Call OpenCmp (Core Interface) =========
                 PopupCmpSettingOptions popupCmpSettingOptions = new PopupCmpSettingOptions();
 
@@ -143,19 +147,34 @@ namespace AdApp
         }
 
         #region //ad example 
+        private void AdvertisingManager_OpenAdEvent(object sender, AdOpenEventArgs e)
+        {
+            ShowMessage($"OpenAdEvent, UnitId={e.UnitId}");
+        }
+
+        private void AdvertisingManager_CloseAdEvent(object sender, AdCloseEventArgs e)
+        {
+            ShowMessage($"CloseAdEvent, UnitId={e.UnitId}");
+        }
+
+        private void AdvertisingManager_ClickAdEvent(object sender, AdClickEventArgs e)
+        {
+            ShowMessage($"ClickAdEvent, UnitId={e.UnitId}");
+        }
+
         public async void ShowFullScreenDefault()
         {
             try
             {
-                ShowMessage($"Loading ad, UnitId = {FullScreenAdUnitId}");
+                ShowMessage($"Show ad, UnitId = {FullScreenAdUnitId}");
                 var result = await AdvertisingManager.ShowAd(FullScreenAdUnitId, AdType.FullScreen);
                 if (result.ReturnValue)
                 {
-                    ShowMessage($"Ad display completed, UnitId = {FullScreenAdUnitId}");
+                    ShowMessage($"Show ad completed, UnitId = {FullScreenAdUnitId}");
                 }
                 else
                 {
-                    ShowMessage("The ad is not displaying. Please check whether the settings in the MG backend are correct.");
+                    ShowMessage($"Show ad completed, UnitId = {FullScreenAdUnitId}，The ad was not displayed");
                 }
             }
             catch (Exception)
@@ -167,7 +186,7 @@ namespace AdApp
         {
             try
             {
-                ShowMessage($"Loading ad, UnitId = {FullScreenAdUnitId}");
+                ShowMessage($"Show ad, UnitId = {FullScreenAdUnitId}");
                 FullScreenAdSettingOptions opt = new FullScreenAdSettingOptions();
                 opt.MediaType = "image";
                 /*MediaType supported types: web, video;
@@ -177,11 +196,11 @@ namespace AdApp
                 var result = await AdvertisingManager.ShowAd(FullScreenAdUnitId, AdType.FullScreen, opt);
                 if (result.ReturnValue)
                 {
-                    ShowMessage($"Ad display completed, UnitId = {FullScreenAdUnitId}");
+                    ShowMessage($"Show ad completed, UnitId = {FullScreenAdUnitId}");
                 }
                 else
                 {
-                    ShowMessage("The ad is not displaying. Please check whether the settings in the MG backend are correct.");
+                    ShowMessage($"Show ad completed, UnitId = {FullScreenAdUnitId}，The ad was not displayed");
                 }
             }
             catch (Exception)
@@ -193,7 +212,7 @@ namespace AdApp
         {
             try
             {
-                ShowMessage($"Loading ad, UnitId = {FullScreenAdUnitId}");
+                ShowMessage($"Show ad, UnitId = {FullScreenAdUnitId}");
                 FullScreenAdSettingOptions opt = new FullScreenAdSettingOptions();
                 opt.MediaType = "web";
                 /*MediaType supported types: web, video;
@@ -203,11 +222,11 @@ namespace AdApp
                 var result = await AdvertisingManager.ShowAd(FullScreenAdUnitId, AdType.FullScreen, opt);
                 if (result.ReturnValue)
                 {
-                    ShowMessage($"Ad display completed, UnitId = {FullScreenAdUnitId}");
+                    ShowMessage($"Show ad completed, UnitId = {FullScreenAdUnitId}");
                 }
                 else
                 {
-                    ShowMessage("The ad is not displaying. Please check whether the settings in the MG backend are correct.");
+                    ShowMessage($"Show ad completed, UnitId = {FullScreenAdUnitId}，The ad was not displayed");
                 }
             }
             catch (Exception)
@@ -220,18 +239,18 @@ namespace AdApp
         {
             try
             {
-                ShowMessage($"Loading ad, UnitId = {BannerAdUnitId}");
+                ShowMessage($"Show ad, UnitId = {BannerAdUnitId}");
                 var opt = new BannerAdSettingOptions();
                 opt.VerticalAlignment = VerticalAlignment.Bottom;
                 opt.HorizontalAlignment = HorizontalAlignment.Center;
                 var result = await AdvertisingManager.ShowAd(BannerAdUnitId, AdType.Banner, opt);
                 if (result.ReturnValue)
                 {
-                    ShowMessage($"Ad display completed, UnitId = {BannerAdUnitId}");
+                    ShowMessage($"Show ad completed, UnitId = {BannerAdUnitId}");
                 }
                 else
                 {
-                    ShowMessage("This ad is not displaying. Please check whether the settings in the MG backend are correct.");
+                    ShowMessage($"Show ad completed, UnitId = {BannerAdUnitId}，The ad was not displayed");
                 }
             }
             catch (Exception)
@@ -258,17 +277,17 @@ namespace AdApp
         {
             try
             {
-                ShowMessage($"Loading ad, UnitId = {BannerAdUnitId}");
+                ShowMessage($"Show ad, UnitId = {BannerAdUnitId}");
                 var opt = new BannerAdSettingOptions();
                 opt.MediaType = "image";
                 var result = await AdvertisingManager.ShowAd(BannerAdUnitId, AdType.Banner, opt);
                 if (result.ReturnValue)
                 {
-                    ShowMessage($"Ad display completed, UnitId = {BannerAdUnitId}");
+                    ShowMessage($"Show ad completed, UnitId = {BannerAdUnitId}");
                 }
                 else
                 {
-                    ShowMessage("This ad is not displaying. Please check whether the settings in the MG backend are correct.");
+                    ShowMessage($"Show ad completed, UnitId = {BannerAdUnitId}，The ad was not displayed");
                 }
             }
             catch (Exception)
@@ -280,17 +299,17 @@ namespace AdApp
         {
             try
             {
-                ShowMessage($"Loading ad, UnitId = {BannerAdUnitId}");
+                ShowMessage($"Show ad, UnitId = {BannerAdUnitId}");
                 var opt = new BannerAdSettingOptions();
                 opt.MediaType = "web";
                 var result = await AdvertisingManager.ShowAd(BannerAdUnitId, AdType.Banner, opt);
                 if (result.ReturnValue)
                 {
-                    ShowMessage($"Ad display completed, UnitId = {BannerAdUnitId}");
+                    ShowMessage($"Show ad completed, UnitId = {BannerAdUnitId}");
                 }
                 else
                 {
-                    ShowMessage("This ad is not displaying. Please check whether the settings in the MG backend are correct.");
+                    ShowMessage($"Show ad completed, UnitId = {BannerAdUnitId}，The ad was not displayed");
                 }
             }
             catch (Exception)
@@ -303,15 +322,15 @@ namespace AdApp
         {
             try
             {
-                ShowMessage($"Loading ad, UnitId = {InterstitialAdUnitId}");
+                ShowMessage($"Show ad, UnitId = {InterstitialAdUnitId}");
                 var result = await AdvertisingManager.ShowAd(InterstitialAdUnitId, AdType.Interstitial);
                 if (result.ReturnValue)
                 {
-                    ShowMessage($"Ad display completed, UnitId = {InterstitialAdUnitId}");
+                    ShowMessage($"Show ad completed, UnitId = {InterstitialAdUnitId}");
                 }
                 else
                 {
-                    ShowMessage("This ad is not displaying. Please check whether the settings in the MG backend are correct.");
+                    ShowMessage($"Show ad completed, UnitId = {InterstitialAdUnitId}，The ad was not displayed");
                 }
             }
             catch (Exception)
@@ -322,17 +341,17 @@ namespace AdApp
         {
             try
             {
-                ShowMessage($"Loading ad, UnitId = {InterstitialAdUnitId}");
+                ShowMessage($"Show ad, UnitId = {InterstitialAdUnitId}");
                 var opt = new InterstitialAdSettingOptions();
                 opt.MediaType = "image";
                 var result = await AdvertisingManager.ShowAd(InterstitialAdUnitId, AdType.Interstitial, opt);
                 if (result.ReturnValue)
                 {
-                    ShowMessage($"Ad display completed, UnitId = {InterstitialAdUnitId}");
+                    ShowMessage($"Show ad completed, UnitId = {InterstitialAdUnitId}");
                 }
                 else
                 {
-                    ShowMessage("This ad is not displaying. Please check whether the settings in the MG backend are correct.");
+                    ShowMessage($"Show ad completed, UnitId = {InterstitialAdUnitId}，The ad was not displayed");
                 }
             }
             catch (Exception)
@@ -343,17 +362,17 @@ namespace AdApp
         {
             try
             {
-                ShowMessage($"Loading ad, UnitId = {InterstitialAdUnitId}");
+                ShowMessage($"Show ad, UnitId = {InterstitialAdUnitId}");
                 var opt = new InterstitialAdSettingOptions();
                 opt.MediaType = "web";
                 var result = await AdvertisingManager.ShowAd(InterstitialAdUnitId, AdType.Interstitial, opt);
                 if (result.ReturnValue)
                 {
-                    ShowMessage($"Ad display completed, UnitId = {InterstitialAdUnitId}");
+                    ShowMessage($"Show ad completed, UnitId = {InterstitialAdUnitId}");
                 }
                 else
                 {
-                    ShowMessage("This ad is not displaying. Please check whether the settings in the MG backend are correct.");
+                    ShowMessage($"Show ad completed, UnitId = {InterstitialAdUnitId}，The ad was not displayed");
                 }
             }
             catch (Exception)
@@ -366,15 +385,15 @@ namespace AdApp
         {
             try
             {
-                ShowMessage($"Loading ad, UnitId = {CoupletAdUnitId}");
+                ShowMessage($"Show ad, UnitId = {CoupletAdUnitId}");
                 var result = await AdvertisingManager.ShowAd(CoupletAdUnitId, AdType.Couplet);
                 if (result.ReturnValue)
                 {
-                    ShowMessage($"Ad display completed, UnitId = {CoupletAdUnitId}");
+                    ShowMessage($"Show ad completed, UnitId = {CoupletAdUnitId}");
                 }
                 else
                 {
-                    ShowMessage("This ad is not displaying. Please check whether the settings in the MG backend are correct.");
+                    ShowMessage($"Show ad completed, UnitId = {CoupletAdUnitId}，The ad was not displayed");
                 }
             }
             catch (Exception)
@@ -385,17 +404,17 @@ namespace AdApp
         {
             try
             {
-                ShowMessage($"Loading ad, UnitId = {CoupletAdUnitId}");
+                ShowMessage($"Show ad, UnitId = {CoupletAdUnitId}");
                 var opt = new CoupletAdSettingOptions();
                 opt.MediaType = "image";
                 var result = await AdvertisingManager.ShowAd(CoupletAdUnitId, AdType.Couplet, opt);
                 if (result.ReturnValue)
                 {
-                    ShowMessage($"Ad display completed, UnitId = {CoupletAdUnitId}");
+                    ShowMessage($"Show ad completed, UnitId = {CoupletAdUnitId}");
                 }
                 else
                 {
-                    ShowMessage("This ad is not displaying. Please check whether the settings in the MG backend are correct.");
+                    ShowMessage($"Show ad completed, UnitId = {CoupletAdUnitId}，The ad was not displayed");
                 }
             }
             catch (Exception)
@@ -406,17 +425,17 @@ namespace AdApp
         {
             try
             {
-                ShowMessage($"Loading ad, UnitId = {CoupletAdUnitId}");
+                ShowMessage($"Show ad, UnitId = {CoupletAdUnitId}");
                 var opt = new CoupletAdSettingOptions();
                 opt.MediaType = "web";
                 var result = await AdvertisingManager.ShowAd(CoupletAdUnitId, AdType.Couplet, opt);
                 if (result.ReturnValue)
                 {
-                    ShowMessage($"Ad display completed, UnitId = {CoupletAdUnitId}");
+                    ShowMessage($"Show ad completed, UnitId = {CoupletAdUnitId}");
                 }
                 else
                 {
-                    ShowMessage("This ad is not displaying. Please check whether the settings in the MG backend are correct.");
+                    ShowMessage($"Show ad completed, UnitId = {CoupletAdUnitId}，The ad was not displayed");
                 }
             }
             catch (Exception)
@@ -424,13 +443,11 @@ namespace AdApp
             }
         }
 
-
-
         public async void ShowRewardAdDefault()
         {
             try
             {
-                ShowMessage($"Loading ad, UnitId = {RewardAdUnitId}");
+                ShowMessage($"Show ad, UnitId = {RewardAdUnitId}");
 
                 var json = "{\"coin\":100}";
                 var result = await AdvertisingManager.ShowAd(RewardAdUnitId, AdType.Reward,
@@ -445,7 +462,7 @@ namespace AdApp
                 {
                     if (completeState.IsCompleted)
                     {
-                        ShowMessage($"Ad display completed, UnitId = {RewardAdUnitId}，When the user watches the video in its entirety, the reward logic is triggered.");
+                        ShowMessage($"Show ad completed, UnitId = {RewardAdUnitId}，When the user watches the video in its entirety, the reward logic is triggered.");
 
                         // When the user watches the video in its entirety, the reward logic is triggered.
                         var comment = WebUtility.UrlDecode(completeState.Comment);
@@ -459,7 +476,7 @@ namespace AdApp
                 }
                 else
                 {
-                    ShowMessage("This ad is not displaying. Please check whether the settings in the MG backend are correct.");
+                    ShowMessage($"Show ad completed, UnitId = {RewardAdUnitId}，The ad was not displayed");
                 }
             }
             catch (Exception)
@@ -471,7 +488,7 @@ namespace AdApp
         {
             try
             {
-                ShowMessage($"Loading ad, UnitId = {RewardAdUnitId}");
+                ShowMessage($"Show ad, UnitId = {RewardAdUnitId}");
 
                 var json = "{\"coin\":100}";
                 var result = await AdvertisingManager.ShowAd(RewardAdUnitId, AdType.Reward,
@@ -485,7 +502,7 @@ namespace AdApp
                 {
                     if (completeState.IsCompleted)
                     {
-                        ShowMessage($"Ad display completed, UnitId = {RewardAdUnitId}，When the user watches the video in its entirety, the reward logic is triggered.");
+                        ShowMessage($"Show ad completed, UnitId = {RewardAdUnitId}，When the user watches the video in its entirety, the reward logic is triggered.");
 
                         // When the user watches the video in its entirety, the reward logic is triggered.
                         var comment = WebUtility.UrlDecode(completeState.Comment);
@@ -499,7 +516,7 @@ namespace AdApp
                 }
                 else
                 {
-                    ShowMessage("This ad is not displaying. Please check whether the settings in the MG backend are correct.");
+                    ShowMessage($"Show ad completed, UnitId = {RewardAdUnitId}，The ad was not displayed");
                 }
             }
             catch (Exception)
@@ -511,7 +528,7 @@ namespace AdApp
         {
             try
             {
-                ShowMessage($"Loading ad, UnitId = {RewardAdUnitId}");
+                ShowMessage($"Show ad, UnitId = {RewardAdUnitId}");
 
                 var json = "{\"coin\":100}";
                 var result = await AdvertisingManager.ShowAd(RewardAdUnitId, AdType.Reward,
@@ -525,7 +542,7 @@ namespace AdApp
                 {
                     if (completeState.IsCompleted)
                     {
-                        ShowMessage($"Ad display completed, UnitId = {RewardAdUnitId}，When the user watches the video in its entirety, the reward logic is triggered.");
+                        ShowMessage($"Show ad completed, UnitId = {RewardAdUnitId}，When the user watches the video in its entirety, the reward logic is triggered.");
 
                         // When the user watches the video in its entirety, the reward logic is triggered.
                         var comment = WebUtility.UrlDecode(completeState.Comment);
@@ -539,7 +556,7 @@ namespace AdApp
                 }
                 else
                 {
-                    ShowMessage("This ad is not displaying. Please check whether the settings in the MG backend are correct.");
+                    ShowMessage($"Show ad completed, UnitId = {RewardAdUnitId}，The ad was not displayed");
                 }
             }
             catch (Exception)
@@ -553,7 +570,7 @@ namespace AdApp
         {
             try
             {
-                ShowMessage($"Loading ad, UnitId = {FeedAdUnitId}");
+                ShowMessage($"Show ad, UnitId = {FeedAdUnitId}");
 
                 var adSettingOptions = new FeedAdSettingOptions
                 {
@@ -563,11 +580,11 @@ namespace AdApp
 
                 if (result.ReturnValue)
                 {
-                    ShowMessage($"Ad display completed, UnitId = {FeedAdUnitId}");
+                    ShowMessage($"Show ad completed, UnitId = {FeedAdUnitId}");
                 }
                 else
                 {
-                    ShowMessage("This ad is not displaying. Please check whether the settings in the MG backend are correct.");
+                    ShowMessage($"Show ad completed, UnitId = {FeedAdUnitId}，The ad was not displayed");
                 }
             }
             catch (Exception)
@@ -579,7 +596,7 @@ namespace AdApp
         {
             try
             {
-                ShowMessage($"Loading ad, UnitId = {EmbeddedAdUnitId}");
+                ShowMessage($"Show ad, UnitId = {EmbeddedAdUnitId}");
 
                 var adSettingOptions = new EmbedAdSettingOptions
                 {
@@ -589,11 +606,11 @@ namespace AdApp
 
                 if (result.ReturnValue)
                 {
-                    ShowMessage($"Ad display completed, UnitId = {EmbeddedAdUnitId}");
+                    ShowMessage($"Show ad completed, UnitId = {EmbeddedAdUnitId}");
                 }
                 else
                 {
-                    ShowMessage("This ad is not displaying. Please check whether the settings in the MG backend are correct.");
+                    ShowMessage($"Show ad completed, UnitId = {EmbeddedAdUnitId}，The ad was not displayed");
                 }
             }
             catch (Exception)
@@ -602,17 +619,19 @@ namespace AdApp
         }
         #endregion
 
-
+        private object _loglock = new object();
         private async void ShowMessage(string msg)
         {
             try
             {
-                StringBuilder sb = new StringBuilder(txtMessage.Text);
-                sb.AppendLine(msg);
-
                 await CoreApplication.MainView.CoreWindow.Dispatcher.RunAsync(CoreDispatcherPriority.Normal, () =>
                 {
-                    txtMessage.Text = sb.ToString();
+                    lock (_loglock)
+                    {
+                        StringBuilder sb = new StringBuilder(txtMessage.Text);
+                        sb.AppendLine(msg);
+                        txtMessage.Text = sb.ToString();
+                    }
                 });
             }
             catch (Exception)
