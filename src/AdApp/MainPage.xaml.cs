@@ -31,6 +31,7 @@ namespace AdApp
             AdvertisingManager.ClickAdEvent += AdvertisingManager_ClickAdEvent;
             AdvertisingManager.CloseAdEvent += AdvertisingManager_CloseAdEvent;
             AdvertisingManager.OpenAdEvent += AdvertisingManager_OpenAdEvent;
+            AdvertisingManager.LoadAdCreativeEvent += AdvertisingManager_LoadAdCreativeEvent;
         }
 
         private const string AppId = "69316b6861328938223cc124";
@@ -154,12 +155,16 @@ namespace AdApp
 
         private void AdvertisingManager_CloseAdEvent(object sender, AdCloseEventArgs e)
         {
-            ShowMessage($"CloseAdEvent, UnitId={e.UnitId}");
+            ShowMessage($"CloseAdEvent, UnitId={e.UnitId}, CloseReason={e.CloseReason.ToString()}");
         }
 
         private void AdvertisingManager_ClickAdEvent(object sender, AdClickEventArgs e)
         {
             ShowMessage($"ClickAdEvent, UnitId={e.UnitId}");
+        }
+        private void AdvertisingManager_LoadAdCreativeEvent(object sender, LoadAdCreativeEventArgs e)
+        {
+            ShowMessage($"LoadAdCreativeEvent, UnitId={e.UnitId}, AdStatus={e.Success}");
         }
 
         public async void ShowFullScreenDefault()
